@@ -1,9 +1,9 @@
 import {TestBed} from '@angular/core/testing';
-import {GameParserService} from './game-parser.service';
+import {ScheduleParserService} from './schedule-parser.service';
 import {parseISO} from 'date-fns';
 
-describe('GameParserService', () => {
-  let service: GameParserService;
+describe('ScheduleParserService', () => {
+  let service: ScheduleParserService;
 
   // Sample valid game JSON
   const validGameJson = JSON.stringify({
@@ -31,9 +31,9 @@ describe('GameParserService', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      providers: [GameParserService],
+      providers: [ScheduleParserService],
     });
-    service = TestBed.inject(GameParserService);
+    service = TestBed.inject(ScheduleParserService);
   });
 
   it('should be created', () => {

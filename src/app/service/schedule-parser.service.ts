@@ -1,13 +1,41 @@
 import {Injectable} from '@angular/core';
-import {Game} from '../model/game';
+import {Game} from '../model/json/game';
 import {parseISO} from 'date-fns';
+import {GameDate} from '../model/json/game-date';
+import {LeagueSchedule} from '../model/json/league-schedule';
+import {ScheduleRoot} from '../model/json/schedule-root';
 
 @Injectable({
   providedIn: 'root',
 })
-export class GameParserService {
-  parseGame(json: string): Game {
-    const obj = JSON.parse(json);
+export class ScheduleParserService {
+  parseScheduleRoot(json: any): ScheduleRoot {
+    // const obj = JSON.parse(json);
+    console.log(json);
+    return {
+      ...json,
+      leagueSchedule: this.parseLeagueSchedule(json.leagueSchedule),
+    };
+  }
+
+  parseLeagueSchedule(obj: any): LeagueSchedule {
+    return {
+      ...obj,
+      gameDates: obj.gameDates.map((gameDate: any) =>
+        this.parseGameDate(gameDate),
+      ),
+    };
+  }
+
+  parseGameDate(obj: any): GameDate {
+    console.log(obj);
+    return {
+      date: new Date(obj.gameDate),
+      games: obj.games.map((game: any) => this.parseGame(game)),
+    };
+  }
+
+  parseGame(obj: any): Game {
     return {
       ...obj,
       gameDateEst: this.parseDateTime('gameDateEst', obj.gameDateEst),
