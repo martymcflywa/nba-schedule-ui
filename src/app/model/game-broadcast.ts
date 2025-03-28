@@ -1,4 +1,6 @@
+import {Broadcaster} from './json/broadcaster';
+
 export interface GameBroadcast {
   broadcastDateTime: Date;
-  broadcaster: string;
+  broadcaster: Broadcaster;
 }

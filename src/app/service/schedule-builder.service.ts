@@ -11,12 +11,18 @@ import {GameDate} from '../model/json/game-date';
 export class ScheduleBuilderService {
   buildSchedule(scheduleRoot: ScheduleRoot): NbaBroadcastSchedule {
     const schedule = {} as NbaBroadcastSchedule;
-    const games = this.flattenGames(
-      scheduleRoot.leagueSchedule.gameDates.slice(0, 100),
-    );
+    const games = this.flattenGames(scheduleRoot.leagueSchedule.gameDates);
     return games
-      .filter(game => game.weekNumber !== 0)
+      .filter(game => this.isRegularSeason(game))
       .reduce((acc, game) => this.groupGameByWeekAndTeam(acc, game), schedule);
+  }
+
+  private isRegularSeason(game: Game): boolean {
+    return (
+      game.weekNumber !== 0 &&
+      game.weekName !== 'All-Star' &&
+      game.weekName !== 'PlayIn'
+    );
   }
 
   private flattenGames(gameDates: GameDate[]): Game[] {
@@ -32,13 +38,13 @@ export class ScheduleBuilderService {
       schedule[weekName] = {};
     }
 
-    schedule = this.pushTeamGame(schedule, weekName, game.homeTeam, game);
-    schedule = this.pushTeamGame(schedule, weekName, game.awayTeam, game);
+    schedule = this.pushGameBroadcast(schedule, weekName, game.homeTeam, game);
+    schedule = this.pushGameBroadcast(schedule, weekName, game.awayTeam, game);
 
     return schedule;
   }
 
-  private pushTeamGame(
+  private pushGameBroadcast(
     schedule: NbaBroadcastSchedule,
     weekName: string,
     team: Team,
@@ -51,7 +57,21 @@ export class ScheduleBuilderService {
         games: [],
       };
     }
-    schedule[weekName][teamKey].games.push(game);
+    // todo add special case for raptors
+
+    let broadcaster =
+      team === game.homeTeam
+        ? game.broadcasters.homeTvBroadcasters[0]
+        : game.broadcasters.awayTvBroadcasters[0];
+    if (!broadcaster) {
+      broadcaster = game.broadcasters.nationalTvBroadcasters[0];
+    }
+
+    const gameBroadcast = {
+      broadcastDateTime: game.gameDateTimeUTC,
+      broadcaster: broadcaster,
+    };
+    schedule[weekName][teamKey].games.push(gameBroadcast);
     return schedule;
   }
 }
