@@ -1,6 +1,4 @@
-import {Component, inject, OnInit} from '@angular/core';
-import {RouterOutlet} from '@angular/router';
-import {ScheduleBuilderService} from './service/schedule-builder.service';
+import {Component, inject} from '@angular/core';
 import {NbaApiService} from './service/nba-api.service';
 import {NbaBroadcastSchedule} from './model/nba-broadcast-schedule';
 import {Observable, tap} from 'rxjs';
@@ -8,8 +6,7 @@ import {AsyncPipe, NgIf} from '@angular/common';
 
 @Component({
   selector: 'app-root',
-  standalone: true,
-  imports: [RouterOutlet, NgIf, AsyncPipe],
+  imports: [NgIf, AsyncPipe],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
 })
