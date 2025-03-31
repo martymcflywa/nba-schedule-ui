@@ -22,6 +22,7 @@ import {
   MatRowDef,
   MatTable,
 } from '@angular/material/table';
+import {BroadcasterService} from '../service/broadcaster.service';
 
 @Component({
   selector: 'app-nba-schedule',
@@ -58,7 +59,10 @@ export class NbaScheduleComponent {
 
   selectedWeek = 'Week 1';
 
-  constructor(private readonly nbaScheduleService: NbaScheduleService) {
+  constructor(
+    private readonly broadcasterService: BroadcasterService,
+    private readonly nbaScheduleService: NbaScheduleService,
+  ) {
     this.nbaSchedule$ = this.nbaScheduleService.nbaSchedule$.pipe(
       shareReplay(1),
     );
@@ -91,7 +95,7 @@ export class NbaScheduleComponent {
 
   getBroadcasterForDate(games: GameBroadcast[], date: string): string {
     const game = games.find(g => g.isoDate === date);
-    return game ? game.broadcaster : '-';
+    return this.broadcasterService.getName(game?.broadcaster);
   }
 
   private updateSelectedWeek$(): Observable<Week> {
