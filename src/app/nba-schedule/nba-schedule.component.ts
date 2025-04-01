@@ -23,6 +23,9 @@ import {
   MatTable,
 } from '@angular/material/table';
 import {BroadcasterService} from '../service/broadcaster.service';
+import {MatFabButton} from '@angular/material/button';
+import {MatIcon} from '@angular/material/icon';
+import {ExportScheduleService} from '../service/export-schedule.service';
 
 @Component({
   selector: 'app-nba-schedule',
@@ -47,6 +50,8 @@ import {BroadcasterService} from '../service/broadcaster.service';
     MatHeaderRowDef,
     MatRow,
     MatRowDef,
+    MatIcon,
+    MatFabButton,
   ],
   templateUrl: './nba-schedule.component.html',
   styleUrl: './nba-schedule.component.scss',
@@ -61,6 +66,7 @@ export class NbaScheduleComponent {
 
   constructor(
     private readonly broadcasterService: BroadcasterService,
+    private readonly exportScheduleService: ExportScheduleService,
     private readonly nbaScheduleService: NbaScheduleService,
   ) {
     this.nbaSchedule$ = this.nbaScheduleService.nbaSchedule$.pipe(
@@ -96,6 +102,10 @@ export class NbaScheduleComponent {
   getBroadcasterForDate(games: GameBroadcast[], date: string): string {
     const game = games.find(g => g.isoDate === date);
     return this.broadcasterService.getName(game?.broadcaster);
+  }
+
+  onExportAsCsv(): void {
+    this.exportScheduleService.asCsv(this.selectedWeek, this.selectedWeek$);
   }
 
   private updateSelectedWeek$(): Observable<Week> {

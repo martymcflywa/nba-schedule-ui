@@ -50,7 +50,10 @@ export class BroadcasterService {
     if (originalName.startsWith('FDSNWI')) {
       return 'FanDuel Sports Network - Wisconsin';
     }
-    if (originalName.startsWith('FDSNNOX')) {
+    if (
+      originalName.startsWith('FDSNNOX') ||
+      originalName.startsWith('FDSNNO')
+    ) {
       return 'FanDuel Sports Network - North';
     }
     if (originalName.startsWith('MNMT')) {

@@ -14,6 +14,14 @@
     </mat-select>
   </mat-form-field>
 
+  <button mat-fab
+          class="export-button"
+          aria-label="Export as csv"
+          color="primary"
+          (click)="onExportAsCsv()">
+    <mat-icon>download</mat-icon>
+  </button>
+
   <!-- Schedule Table -->
   <div class="table-container" *ngIf="data.schedule && data.dates">
     <table mat-table [dataSource]="getTableDataSource(data.schedule)" class="mat-elevation-z8">
