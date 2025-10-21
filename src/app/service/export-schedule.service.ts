@@ -3,6 +3,7 @@ import {Observable, take} from 'rxjs';
 import {Week} from 'nba-schedule-common/src';
 import {BroadcasterService} from './broadcaster.service';
 import {format, parseISO} from 'date-fns';
+import {seasonYear} from '../model/season-year';
 
 @Injectable({
   providedIn: 'root',
@@ -24,7 +25,7 @@ export class ExportScheduleService {
           'MMM-d',
         );
         const filename =
-          `nba-schedule-${selectedWeek}-(${startDate}--${endDate}).csv`
+          `nba-schedule-${seasonYear}-${selectedWeek}-(${startDate}--${endDate}).csv`
             .replace(' ', '-')
             .toLowerCase();
         this.downloadCsv(data, filename);
